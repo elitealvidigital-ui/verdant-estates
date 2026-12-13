@@ -1,0 +1,62 @@
+@import '@fontsource/montserrat/400.css';
+@import '@fontsource/montserrat/500.css';
+@import '@fontsource/montserrat/600.css';
+@import '@fontsource/cormorant-garamond/400.css';
+@import '@fontsource/cormorant-garamond/500.css';
+@import '@fontsource/cormorant-garamond/400-italic.css';
+@import '@fontsource/pinyon-script/400.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body { @apply bg-deep font-sans text-[14px] leading-[1.65] text-ivory; }
+  h1, h2, h3, h4 { @apply font-serif font-normal; letter-spacing: 0.01em; }
+  ::selection { background: #E2A724; color: #011F14; }
+  img { @apply select-none; }
+  :focus-visible { outline: 2px solid #E2A724; outline-offset: 3px; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-container px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply font-sans text-[10.5px] font-medium uppercase tracking-eyebrow; }
+  .display { @apply font-serif font-normal leading-[1.08]; }
+  .h2 { @apply font-serif text-[38px] leading-[1.12] sm:text-[46px] lg:text-[56px]; }
+  .pill { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] transition-colors duration-300 ease-out; height: 44px; }
+  .pill-solid { @apply pill bg-emerald text-white hover:bg-[#02603e]; }
+  .pill-gold { @apply pill bg-gold text-deep hover:bg-[#f0b93a]; }
+  .pill-ghost-light { @apply pill border border-white/45 text-white hover:border-gold hover:text-gold; }
+  .pill-ghost-gold { @apply pill border border-gold/70 text-ivory hover:bg-gold hover:text-deep; }
+  .pill-ghost-dark { @apply pill border border-emerald/40 text-emerald hover:bg-emerald hover:text-white; }
+  .link-u { @apply relative inline-flex items-center gap-1.5; }
+  .link-u::after { content: ''; @apply absolute -bottom-1 left-0 h-px w-full origin-left bg-current transition-transform duration-300 ease-out; }
+  .link-u:hover::after { transform: scaleX(0.35); }
+  .field { @apply w-full border-0 border-b border-hair bg-transparent px-0 py-3 font-sans text-[13.5px] text-ink placeholder:text-taupe focus:border-emerald focus:outline-none focus:ring-0; }
+  .field-dark { @apply w-full border-0 border-b border-white/25 bg-transparent px-0 py-3 font-sans text-[13.5px] text-ivory placeholder:text-ivory/50 focus:border-gold focus:outline-none; }
+  .field-error { @apply border-red-700; }
+  .err-msg { @apply mt-1 block font-sans text-[11px] text-red-700; }
+  .chev-select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237B7566' stroke-width='1.3' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 2px center; padding-right: 22px; }
+  .img-zoom { @apply transition-transform duration-[400ms] ease-out; }
+  .group:hover .img-zoom { transform: scale(1.045); }
+  .vertical-text { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .prose-legal p { @apply mb-4; }
+  .clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+
+[data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  * { scroll-behavior: auto !important; }
+}
+
+@keyframes scrollcue { 0% { transform: translateY(-100%); } 60% { transform: translateY(200%); } 100% { transform: translateY(200%); } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes fadein { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.font-serif, h1, h2, h3, h4 { font-variant-numeric: lining-nums; }

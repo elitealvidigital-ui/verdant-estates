@@ -1,0 +1,39 @@
+{
+  "name": "verdant-estates",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "lint": "eslint src --max-warnings=0",
+    "check:copy": "node scripts/check-copy.mjs",
+    "build:preview": "VITE_ROUTER=memory vite build --base ./ --outDir dist-preview",
+    "fetch:media": "node scripts/fetch-media.mjs",
+    "verify:media": "node scripts/fetch-media.mjs --verify",
+    "predev": "node scripts/fetch-media.mjs --if-missing",
+    "prebuild": "node scripts/fetch-media.mjs --if-missing"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^8.57.1",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^3.4.19",
+    "vite": "^5.4.21"
+  }
+}
