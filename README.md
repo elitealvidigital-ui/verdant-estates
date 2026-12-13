@@ -63,4 +63,9 @@ line-art sketch, the schematic floor plans and the contact-page map.
 `/upcoming-projects/:slug` (4) · `/careers` · `/blog` · `/blog/:slug` (6) · `/news` · `/news/:slug` (3) ·
 `/contact` · `/privacy-policy` · `/terms-and-conditions` · 404.
 
-SPA fallbacks for static hosts are included (`public/_redirects`). Keep any repo **private**.
+SPA fallbacks for static hosts are included (`public/_redirects`).
+
+## GitHub Pages
+
+`npm run build:pages` builds into `dist-pages/` with the `/verdant-estates/` base path and a `404.html`
+copy of the app so deep links work. The contents of `dist-pages/` are what the `gh-pages` branch serves.

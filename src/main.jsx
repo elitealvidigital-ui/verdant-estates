@@ -10,7 +10,7 @@ const Router = import.meta.env.VITE_ROUTER === 'memory' ? MemoryRouter : Browser
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <Router>
+    <Router basename={Router === BrowserRouter ? import.meta.env.BASE_URL.replace(/\/$/, '') || '/' : undefined}>
       <UIProvider>
         <App />
       </UIProvider>

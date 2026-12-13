@@ -5,3 +5,4 @@ dist
 .env*
 qa/screens
 dist-preview
+dist-pages

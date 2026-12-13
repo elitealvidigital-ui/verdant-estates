@@ -13,7 +13,8 @@
     "fetch:media": "node scripts/fetch-media.mjs",
     "verify:media": "node scripts/fetch-media.mjs --verify",
     "predev": "node scripts/fetch-media.mjs --if-missing",
-    "prebuild": "node scripts/fetch-media.mjs --if-missing"
+    "prebuild": "node scripts/fetch-media.mjs --if-missing",
+    "build:pages": "VITE_BASE=/verdant-estates/ vite build --outDir dist-pages && cp dist-pages/index.html dist-pages/404.html && touch dist-pages/.nojekyll"
   },
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.3.1",
